@@ -1,1 +1,29 @@
 # Messages erreur formulaires francais
+
+# Categorie
+categorie:
+  nom:
+    not_blank: Le nom de la catégorie est obligatoire.
+    min: Le nom doit contenir au moins {{ limit }} caractères.
+    max: Le nom ne peut pas dépasser {{ limit }} caractères.
+    unique: Cette catégorie existe déjà.
+
+# Evenement
+evenement:
+  titre:
+    not_blank: Le titre est obligatoire.
+    min: Le titre doit contenir au moins {{ limit }} caractères.
+    max: Le titre ne peut pas dépasser {{ limit }} caractères.
+  date_evenement:
+    not_blank: La date de l'événement est obligatoire.
+  lieu:
+    not_blank: Le lieu est obligatoire.
+    max: Le lieu ne peut pas dépasser {{ limit }} caractères.
+  nb_places:
+    not_blank: Le nombre de places est obligatoire.
+    positive: Le nombre de places doit être supérieur à 0.
+  prix:
+    not_blank: Le prix est obligatoire.
+    positive_or_zero: Le prix doit être positif ou nul.
+  categorie:
+    not_blank: La catégorie est obligatoire.
