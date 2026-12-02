@@ -18,3 +18,16 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> uploads ###
+/public/uploads/*
+!/public/uploads/.gitkeep
+###< uploads ###
+
+###> outils locaux ###
+CLAUDE.md
+.claude/
+.DS_Store
+.idea/
+.vscode/
+###< outils locaux ###

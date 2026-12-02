@@ -7,5 +7,18 @@
 # To list all registered routes, run the following command:
 #   bin/console debug:router
 
+# Routes controllers + prefixe langue
 controllers:
     resource: routing.controllers
+    prefix: /{_locale}
+    trailing_slash_on_root: false
+    requirements:
+        _locale: fr|en
+
+# Redirection racine vers la langue par defaut
+racine:
+    path: /
+    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    defaults:
+        path: /fr
+        permanent: false
