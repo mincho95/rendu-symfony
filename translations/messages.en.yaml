@@ -1,1 +1,27 @@
 # Traductions anglaises
+
+# Menu
+menu:
+  deconnexion: Log out
+
+# Utilisateur champs
+utilisateur:
+  nom: Last name
+  prenom: First name
+  email: Email
+  mot_de_passe: Password
+
+# Inscription
+inscription:
+  titre: Sign up
+  bouton: Create my account
+  deja_compte: Already registered?
+  succes: Your account has been created, you are now logged in.
+  echec: Registration failed, please check the form.
+
+# Connexion
+connexion:
+  titre: Log in
+  bouton: Sign in
+  pas_de_compte: No account yet?
+  deja_connecte: You are logged in as %email%.

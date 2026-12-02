@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'connexion.titre'|trans }}{% endblock %}
+
+{% block body %}
+    {# Connexion titre #}
+    <h1>{{ 'connexion.titre'|trans }}</h1>
+
+    {# Formulaire connexion #}
+    <form method="post">
+        {# Affichage erreur connexion #}
+        {% if error %}
+            <div class="alert alert-error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        {# Utilisateur deja connecte #}
+        {% if app.user %}
+            <p>
+                {{ 'connexion.deja_connecte'|trans({'%email%': app.user.userIdentifier}) }}
+                <a href="{{ path('app_logout') }}">{{ 'menu.deconnexion'|trans }}</a>
+            </p>
+        {% endif %}
+
+        <label for="username">{{ 'utilisateur.email'|trans }}</label>
+        <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
+
+        <label for="password">{{ 'utilisateur.mot_de_passe'|trans }}</label>
+        <input type="password" name="_password" id="password" autocomplete="current-password" required>
+
+        {# Jeton CSRF #}
+        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+        <button type="submit">{{ 'connexion.bouton'|trans }}</button>
+    </form>
+
+    {# Lien inscription #}
+    <p>{{ 'connexion.pas_de_compte'|trans }} <a href="{{ path('app_register') }}">{{ 'inscription.titre'|trans }}</a></p>
+{% endblock %}

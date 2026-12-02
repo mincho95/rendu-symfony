@@ -1,6 +1,6 @@
 # Billetterie d'événements
 
-Projet d'évaluation Symfony.
+Evaluation Symfony.
 
 ## Thème
 
@@ -8,9 +8,9 @@ Plateforme de réservation d'événements : concerts, conférences, spectacles, 
 Les visiteurs consultent les événements à venir, les utilisateurs inscrits réservent des places,
 et les administrateurs gèrent les catégories et les événements.
 
-## Membres
+## Membre
 
-- Paul Fery (projet réalisé seul)
+- Paul FERY
 
 ## Installation
 
@@ -27,5 +27,3 @@ php bin/console d:d:c
 php bin/console d:m:m
 symfony server:start
 ```
-
-Ouvrir ensuite `http://localhost:8000` : la page redirige automatiquement vers `/fr`.

@@ -1,1 +1,27 @@
 # Traductions francaises
+
+# Menu
+menu:
+  deconnexion: Déconnexion
+
+# Utilisateur champs
+utilisateur:
+  nom: Nom
+  prenom: Prénom
+  email: Email
+  mot_de_passe: Mot de passe
+
+# Inscription
+inscription:
+  titre: Inscription
+  bouton: Créer mon compte
+  deja_compte: Déjà inscrit ?
+  succes: Votre compte a bien été créé, vous êtes connecté.
+  echec: L'inscription a échoué, vérifiez le formulaire.
+
+# Connexion
+connexion:
+  titre: Connexion
+  bouton: Se connecter
+  pas_de_compte: Pas encore de compte ?
+  deja_connecte: Vous êtes connecté en tant que %email%.

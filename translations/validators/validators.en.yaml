@@ -27,3 +27,20 @@ evenement:
     positive_or_zero: The price must be zero or positive.
   categorie:
     not_blank: The category is required.
+
+# Utilisateur
+utilisateur:
+  email:
+    not_blank: The email is required.
+    invalid: The email is not valid.
+    max: The email cannot be longer than {{ limit }} characters.
+    unique: An account already exists with this email.
+  nom:
+    not_blank: The last name is required.
+    max: The last name cannot be longer than {{ limit }} characters.
+  prenom:
+    not_blank: The first name is required.
+    max: The first name cannot be longer than {{ limit }} characters.
+  mot_de_passe:
+    not_blank: The password is required.
+    min: The password must be at least {{ limit }} characters long.

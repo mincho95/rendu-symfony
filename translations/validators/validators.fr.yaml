@@ -27,3 +27,20 @@ evenement:
     positive_or_zero: Le prix doit être positif ou nul.
   categorie:
     not_blank: La catégorie est obligatoire.
+
+# Utilisateur
+utilisateur:
+  email:
+    not_blank: L'email est obligatoire.
+    invalid: L'email n'est pas valide.
+    max: L'email ne peut pas dépasser {{ limit }} caractères.
+    unique: Un compte existe déjà avec cet email.
+  nom:
+    not_blank: Le nom est obligatoire.
+    max: Le nom ne peut pas dépasser {{ limit }} caractères.
+  prenom:
+    not_blank: Le prénom est obligatoire.
+    max: Le prénom ne peut pas dépasser {{ limit }} caractères.
+  mot_de_passe:
+    not_blank: Le mot de passe est obligatoire.
+    min: Le mot de passe doit contenir au moins {{ limit }} caractères.
