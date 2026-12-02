@@ -1,7 +1,15 @@
 # Traductions francaises
 
+# Site
+site:
+  nom: "Billetterie d'événements"
+  titre: Accueil
+
 # Menu
 menu:
+  bonjour: Bonjour %prenom%
+  connexion: Connexion
+  inscription: Inscription
   deconnexion: Déconnexion
 
 # Utilisateur champs

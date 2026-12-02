@@ -1,7 +1,15 @@
 # Traductions anglaises
 
+# Site
+site:
+  nom: "Event Ticketing"
+  titre: Home
+
 # Menu
 menu:
+  bonjour: Hello %prenom%
+  connexion: Log in
+  inscription: Sign up
   deconnexion: Log out
 
 # Utilisateur champs

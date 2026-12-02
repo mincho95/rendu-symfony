@@ -1,0 +1,37 @@
+<header class="entete">
+    <nav class="menu conteneur">
+        {# Nom du site #}
+        <span class="menu-logo">{{ 'site.nom'|trans }}</span>
+
+        <ul class="menu-liens">
+            {% if app.user %}
+                {# Menu utilisateur connecte #}
+                <li class="menu-bonjour">{{ 'menu.bonjour'|trans({'%prenom%': app.user.prenom}) }}</li>
+                <li><a href="{{ path('app_logout') }}">{{ 'menu.deconnexion'|trans }}</a></li>
+            {% else %}
+                {# Menu visiteur #}
+                <li><a href="{{ path('app_login') }}">{{ 'menu.connexion'|trans }}</a></li>
+                <li><a href="{{ path('app_register') }}">{{ 'menu.inscription'|trans }}</a></li>
+            {% endif %}
+
+            {# Menu admin #}
+            {% if is_granted('ROLE_ADMIN') %}
+            {% endif %}
+
+            {# Menu super admin #}
+            {% if is_granted('ROLE_SUPER_ADMIN') %}
+            {% endif %}
+        </ul>
+
+        {# Changement langue #}
+        <div class="menu-langues">
+            {% if app.request.attributes.get('_route') %}
+                <a href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({'_locale': 'fr'})) }}" class="{{ app.request.locale == 'fr' ? 'actif' }}">FR</a>
+                <a href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({'_locale': 'en'})) }}" class="{{ app.request.locale == 'en' ? 'actif' }}">EN</a>
+            {% else %}
+                <a href="{{ path('app_accueil', {'_locale': 'fr'}) }}">FR</a>
+                <a href="{{ path('app_accueil', {'_locale': 'en'}) }}">EN</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>

@@ -44,3 +44,9 @@ utilisateur:
   mot_de_passe:
     not_blank: The password is required.
     min: The password must be at least {{ limit }} characters long.
+
+# Reservation
+reservation:
+  nb_places:
+    not_blank: The number of seats is required.
+    positive: The number of seats must be greater than 0.

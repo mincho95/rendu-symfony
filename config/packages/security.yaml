@@ -43,8 +43,13 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        # Acces super admin
+        - { path: ^/(fr|en)/super-admin, roles: ROLE_SUPER_ADMIN }
+        # Acces admin
+        - { path: ^/(fr|en)/admin, roles: ROLE_ADMIN }
+        # Acces utilisateurs connectes
+        - { path: ^/(fr|en)/reservation, roles: ROLE_USER }
+        - { path: ^/(fr|en)/compte, roles: ROLE_USER }
 
 when@test:
     security:

@@ -44,3 +44,9 @@ utilisateur:
   mot_de_passe:
     not_blank: Le mot de passe est obligatoire.
     min: Le mot de passe doit contenir au moins {{ limit }} caractères.
+
+# Reservation
+reservation:
+  nb_places:
+    not_blank: Le nombre de places est obligatoire.
+    positive: Le nombre de places doit être supérieur à 0.

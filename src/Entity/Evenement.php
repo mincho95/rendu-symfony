@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\EvenementRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\HasLifecycleCallbacks;
@@ -62,6 +64,17 @@ class Evenement
 
     #[ORM\Column]
     private ?\DateTime $dateCreation = null;
+
+    /**
+     * @var Collection<int, Reservation>
+     */
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'evenement', orphanRemoval: true)]
+    private Collection $reservations;
+
+    public function __construct()
+    {
+        $this->reservations = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -176,6 +189,19 @@ class Evenement
         return $this;
     }
 
+    // Places restantes (reservations confirmees)
+    public function getPlacesRestantes(): int
+    {
+        $placesReservees = 0;
+        foreach ($this->reservations as $reservation) {
+            if ($reservation->isEtat() === true) {
+                $placesReservees += $reservation->getNbPlaces();
+            }
+        }
+
+        return $this->nbPlaces - $placesReservees;
+    }
+
     // Date creation automatique
     #[ORM\PrePersist]
     public function initDateCreation(): void
@@ -190,5 +216,35 @@ class Evenement
         if ($this->affiche != null && file_exists(__DIR__ . '/../../public/uploads/' . $this->affiche)) {
             unlink(__DIR__ . '/../../public/uploads/' . $this->affiche);
         }
+    }
+
+    /**
+     * @return Collection<int, Reservation>
+     */
+    public function getReservations(): Collection
+    {
+        return $this->reservations;
+    }
+
+    public function addReservation(Reservation $reservation): static
+    {
+        if (!$this->reservations->contains($reservation)) {
+            $this->reservations->add($reservation);
+            $reservation->setEvenement($this);
+        }
+
+        return $this;
+    }
+
+    public function removeReservation(Reservation $reservation): static
+    {
+        if ($this->reservations->removeElement($reservation)) {
+            // set the owning side to null (unless already changed)
+            if ($reservation->getEvenement() === $this) {
+                $reservation->setEvenement(null);
+            }
+        }
+
+        return $this;
     }
 }
