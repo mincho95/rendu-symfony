@@ -7,6 +7,7 @@ site:
 
 # Menu
 menu:
+  admin_categories: Categories
   bonjour: Hello %prenom%
   connexion: Log in
   inscription: Sign up
@@ -33,3 +34,33 @@ connexion:
   bouton: Sign in
   pas_de_compte: No account yet?
   deja_connecte: You are logged in as %email%.
+
+# Textes communs
+commun:
+  id: No.
+  actions: Actions
+  voir: View
+  modifier: Edit
+  supprimer: Delete
+  enregistrer: Save
+  retour_liste: Back to list
+
+# Messages flash communs
+flash:
+  formulaire_invalide: The form contains errors, nothing was saved.
+  jeton_invalide: Invalid security token, action cancelled.
+
+# Categorie
+categorie:
+  nom: Name
+  nb_evenements: Number of events
+  admin:
+    titre: Manage categories
+    ajouter: Add a category
+    modifier: Edit category
+    aucune: No category yet.
+  flash:
+    ajout: Category added.
+    modification: Category updated.
+    suppression: Category deleted.
+    suppression_refusee: This category cannot be deleted, it still contains events.

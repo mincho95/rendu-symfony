@@ -1,0 +1,5 @@
+{# Bouton suppression admin #}
+<form method="post" action="{{ path('app_categorie_delete', {'id': categorie.id}) }}" class="form-suppression">
+    <input type="hidden" name="csrf" value="{{ csrf_token('delete' ~ categorie.id) }}">
+    <button type="submit">{{ 'commun.supprimer'|trans }}</button>
+</form>

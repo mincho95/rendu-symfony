@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'categorie.admin.titre'|trans }}{% endblock %}
+
+{% block body %}
+    {# Categorie liste titre #}
+    <h1>{{ 'categorie.admin.titre'|trans }}</h1>
+
+    <p><a href="{{ path('app_categorie_new') }}" class="bouton">{{ 'categorie.admin.ajouter'|trans }}</a></p>
+
+    {# Categorie liste #}
+    <table>
+        <thead>
+            <tr>
+                <th>{{ 'commun.id'|trans }}</th>
+                <th>{{ 'categorie.nom'|trans }}</th>
+                <th>{{ 'categorie.nb_evenements'|trans }}</th>
+                <th>{{ 'commun.actions'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for categorie in categories %}
+            <tr>
+                <td>{{ categorie.id }}</td>
+                <td>{{ categorie.nom }}</td>
+                <td>{{ categorie.evenements|length }}</td>
+                <td>
+                    {# Actions admin #}
+                    <a href="{{ path('app_categorie_show', {'id': categorie.id}) }}">{{ 'commun.voir'|trans }}</a>
+                    <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}">{{ 'commun.modifier'|trans }}</a>
+                </td>
+            </tr>
+        {% else %}
+            {# Liste vide #}
+            <tr>
+                <td colspan="4">{{ 'categorie.admin.aucune'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

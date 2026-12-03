@@ -7,6 +7,7 @@ site:
 
 # Menu
 menu:
+  admin_categories: Catégories
   bonjour: Bonjour %prenom%
   connexion: Connexion
   inscription: Inscription
@@ -33,3 +34,33 @@ connexion:
   bouton: Se connecter
   pas_de_compte: Pas encore de compte ?
   deja_connecte: Vous êtes connecté en tant que %email%.
+
+# Textes communs
+commun:
+  id: N°
+  actions: Actions
+  voir: Voir
+  modifier: Modifier
+  supprimer: Supprimer
+  enregistrer: Enregistrer
+  retour_liste: Retour à la liste
+
+# Messages flash communs
+flash:
+  formulaire_invalide: Le formulaire contient des erreurs, rien n'a été enregistré.
+  jeton_invalide: Jeton de sécurité invalide, action annulée.
+
+# Categorie
+categorie:
+  nom: Nom
+  nb_evenements: Nombre d'événements
+  admin:
+    titre: Gestion des catégories
+    ajouter: Ajouter une catégorie
+    modifier: Modifier la catégorie
+    aucune: Aucune catégorie pour le moment.
+  flash:
+    ajout: Catégorie ajoutée.
+    modification: Catégorie modifiée.
+    suppression: Catégorie supprimée.
+    suppression_refusee: Impossible de supprimer cette catégorie, elle contient encore des événements.

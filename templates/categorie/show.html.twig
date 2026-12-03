@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ categorie.nom }}{% endblock %}
+
+{% block body %}
+    {# Categorie detail #}
+    <h1>{{ categorie.nom }}</h1>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>{{ 'commun.id'|trans }}</th>
+                <td>{{ categorie.id }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'categorie.nom'|trans }}</th>
+                <td>{{ categorie.nom }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'categorie.nb_evenements'|trans }}</th>
+                <td>{{ categorie.evenements|length }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    {# Actions admin #}
+    <p>
+        <a href="{{ path('app_categorie_index') }}">{{ 'commun.retour_liste'|trans }}</a>
+        <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}">{{ 'commun.modifier'|trans }}</a>
+    </p>
+
+    {{ include('categorie/_delete_form.html.twig') }}
+{% endblock %}

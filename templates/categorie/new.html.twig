@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'categorie.admin.ajouter'|trans }}{% endblock %}
+
+{% block body %}
+    {# Categorie ajout #}
+    <h1>{{ 'categorie.admin.ajouter'|trans }}</h1>
+
+    {{ include('categorie/_form.html.twig') }}
+
+    <p><a href="{{ path('app_categorie_index') }}">{{ 'commun.retour_liste'|trans }}</a></p>
+{% endblock %}
