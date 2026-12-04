@@ -70,7 +70,7 @@ class Reservation
         return $this->nbPlaces;
     }
 
-    public function setNbPlaces(int $nbPlaces): static
+    public function setNbPlaces(?int $nbPlaces): static
     {
         $this->nbPlaces = $nbPlaces;
 

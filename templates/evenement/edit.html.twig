@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'evenement.admin.modifier'|trans }}{% endblock %}
+
+{% block body %}
+    {# Evenement modification #}
+    <h1>{{ 'evenement.admin.modifier'|trans }}</h1>
+
+    {# Affiche actuelle #}
+    {% if evenement.affiche %}
+        <p>{{ 'evenement.admin.affiche_actuelle'|trans }}</p>
+        <img src="{{ asset('uploads/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" class="miniature">
+    {% endif %}
+
+    {{ include('evenement/_form.html.twig') }}
+
+    <p><a href="{{ path('app_evenement_index') }}">{{ 'commun.retour_liste'|trans }}</a></p>
+
+    {{ include('evenement/_delete_form.html.twig') }}
+{% endblock %}

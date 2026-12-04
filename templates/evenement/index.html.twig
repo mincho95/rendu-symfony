@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'evenement.admin.titre'|trans }}{% endblock %}
+
+{% block body %}
+    {# Evenement liste titre #}
+    <h1>{{ 'evenement.admin.titre'|trans }}</h1>
+
+    <p><a href="{{ path('app_evenement_new') }}" class="bouton">{{ 'evenement.admin.ajouter'|trans }}</a></p>
+
+    {# Evenement liste #}
+    <table>
+        <thead>
+            <tr>
+                <th>{{ 'evenement.champ.affiche'|trans }}</th>
+                <th>{{ 'evenement.champ.titre'|trans }}</th>
+                <th>{{ 'evenement.champ.date_evenement'|trans }}</th>
+                <th>{{ 'evenement.champ.lieu'|trans }}</th>
+                <th>{{ 'evenement.champ.categorie'|trans }}</th>
+                <th>{{ 'evenement.champ.nb_places'|trans }}</th>
+                <th>{{ 'evenement.champ.prix'|trans }}</th>
+                <th>{{ 'commun.actions'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for evenement in evenements %}
+            <tr>
+                <td>
+                    {# Affiche miniature #}
+                    {% if evenement.affiche %}
+                        <img src="{{ asset('uploads/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" class="miniature">
+                    {% endif %}
+                </td>
+                <td>{{ evenement.titre }}</td>
+                <td>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+                <td>{{ evenement.lieu }}</td>
+                <td>{{ evenement.categorie.nom }}</td>
+                <td>{{ evenement.placesRestantes }} / {{ evenement.nbPlaces }}</td>
+                <td>{{ evenement.prix|number_format(2, ',', ' ') }} €</td>
+                <td>
+                    {# Actions admin #}
+                    <a href="{{ path('app_evenement_show', {'id': evenement.id}) }}">{{ 'commun.voir'|trans }}</a>
+                    <a href="{{ path('app_evenement_edit', {'id': evenement.id}) }}">{{ 'commun.modifier'|trans }}</a>
+                </td>
+            </tr>
+        {% else %}
+            {# Liste vide #}
+            <tr>
+                <td colspan="8">{{ 'evenement.admin.aucun'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

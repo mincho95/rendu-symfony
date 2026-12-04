@@ -28,6 +28,10 @@ evenement:
   categorie:
     not_blank: The category is required.
 
+  affiche:
+    max_size: The poster cannot be larger than {{ limit }} {{ suffix }}.
+    mime_types: The poster must be a jpg, png or webp image.
+
 # Utilisateur
 utilisateur:
   email:

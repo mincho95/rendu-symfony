@@ -7,6 +7,7 @@ site:
 
 # Menu
 menu:
+  admin_evenements: Événements
   admin_categories: Catégories
   bonjour: Bonjour %prenom%
   connexion: Connexion
@@ -64,3 +65,28 @@ categorie:
     modification: Catégorie modifiée.
     suppression: Catégorie supprimée.
     suppression_refusee: Impossible de supprimer cette catégorie, elle contient encore des événements.
+
+# Evenement
+evenement:
+  champ:
+    titre: Titre
+    description: Description
+    date_evenement: Date de l'événement
+    lieu: Lieu
+    nb_places: Places
+    prix: Prix
+    categorie: Catégorie
+    categorie_choix: Choisir une catégorie
+    affiche: Affiche (jpg, png, webp, 2 Mo max)
+    date_creation: Date de création
+  admin:
+    titre: Gestion des événements
+    ajouter: Ajouter un événement
+    modifier: Modifier l'événement
+    aucun: Aucun événement pour le moment.
+    affiche_actuelle: "Affiche actuelle :"
+  flash:
+    ajout: Événement ajouté.
+    modification: Événement modifié.
+    suppression: Événement supprimé.
+    upload_echec: L'envoi de l'affiche a échoué.

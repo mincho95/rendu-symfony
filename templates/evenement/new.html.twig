@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'evenement.admin.ajouter'|trans }}{% endblock %}
+
+{% block body %}
+    {# Evenement ajout #}
+    <h1>{{ 'evenement.admin.ajouter'|trans }}</h1>
+
+    {{ include('evenement/_form.html.twig') }}
+
+    <p><a href="{{ path('app_evenement_index') }}">{{ 'commun.retour_liste'|trans }}</a></p>
+{% endblock %}

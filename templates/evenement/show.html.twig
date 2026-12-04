@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ evenement.titre }}{% endblock %}
+
+{% block body %}
+    {# Evenement detail admin #}
+    <h1>{{ evenement.titre }}</h1>
+
+    {# Affiche #}
+    {% if evenement.affiche %}
+        <img src="{{ asset('uploads/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" class="affiche">
+    {% endif %}
+
+    <table>
+        <tbody>
+            <tr>
+                <th>{{ 'evenement.champ.description'|trans }}</th>
+                <td>{{ evenement.description }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'evenement.champ.date_evenement'|trans }}</th>
+                <td>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'evenement.champ.lieu'|trans }}</th>
+                <td>{{ evenement.lieu }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'evenement.champ.categorie'|trans }}</th>
+                <td>{{ evenement.categorie.nom }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'evenement.champ.nb_places'|trans }}</th>
+                <td>{{ evenement.placesRestantes }} / {{ evenement.nbPlaces }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'evenement.champ.prix'|trans }}</th>
+                <td>{{ evenement.prix|number_format(2, ',', ' ') }} €</td>
+            </tr>
+            <tr>
+                <th>{{ 'evenement.champ.date_creation'|trans }}</th>
+                <td>{{ evenement.dateCreation|date('d/m/Y H:i') }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    {# Actions admin #}
+    <p>
+        <a href="{{ path('app_evenement_index') }}">{{ 'commun.retour_liste'|trans }}</a>
+        <a href="{{ path('app_evenement_edit', {'id': evenement.id}) }}">{{ 'commun.modifier'|trans }}</a>
+    </p>
+
+    {{ include('evenement/_delete_form.html.twig') }}
+{% endblock %}

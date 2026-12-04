@@ -28,6 +28,10 @@ evenement:
   categorie:
     not_blank: La catégorie est obligatoire.
 
+  affiche:
+    max_size: L'affiche ne doit pas dépasser {{ limit }} {{ suffix }}.
+    mime_types: L'affiche doit être une image jpg, png ou webp.
+
 # Utilisateur
 utilisateur:
   email:

@@ -7,6 +7,7 @@ site:
 
 # Menu
 menu:
+  admin_evenements: Events
   admin_categories: Categories
   bonjour: Hello %prenom%
   connexion: Log in
@@ -64,3 +65,28 @@ categorie:
     modification: Category updated.
     suppression: Category deleted.
     suppression_refusee: This category cannot be deleted, it still contains events.
+
+# Evenement
+evenement:
+  champ:
+    titre: Title
+    description: Description
+    date_evenement: Event date
+    lieu: Location
+    nb_places: Seats
+    prix: Price
+    categorie: Category
+    categorie_choix: Choose a category
+    affiche: Poster (jpg, png, webp, 2 MB max)
+    date_creation: Creation date
+  admin:
+    titre: Manage events
+    ajouter: Add an event
+    modifier: Edit event
+    aucun: No event yet.
+    affiche_actuelle: "Current poster:"
+  flash:
+    ajout: Event added.
+    modification: Event updated.
+    suppression: Event deleted.
+    upload_echec: The poster upload failed.

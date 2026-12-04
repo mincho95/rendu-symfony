@@ -86,7 +86,7 @@ class Evenement
         return $this->titre;
     }
 
-    public function setTitre(string $titre): static
+    public function setTitre(?string $titre): static
     {
         $this->titre = $titre;
 
@@ -110,7 +110,7 @@ class Evenement
         return $this->dateEvenement;
     }
 
-    public function setDateEvenement(\DateTime $dateEvenement): static
+    public function setDateEvenement(?\DateTime $dateEvenement): static
     {
         $this->dateEvenement = $dateEvenement;
 
@@ -122,7 +122,7 @@ class Evenement
         return $this->lieu;
     }
 
-    public function setLieu(string $lieu): static
+    public function setLieu(?string $lieu): static
     {
         $this->lieu = $lieu;
 
@@ -134,7 +134,7 @@ class Evenement
         return $this->nbPlaces;
     }
 
-    public function setNbPlaces(int $nbPlaces): static
+    public function setNbPlaces(?int $nbPlaces): static
     {
         $this->nbPlaces = $nbPlaces;
 
@@ -146,7 +146,7 @@ class Evenement
         return $this->prix;
     }
 
-    public function setPrix(float $prix): static
+    public function setPrix(?float $prix): static
     {
         $this->prix = $prix;
 

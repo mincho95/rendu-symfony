@@ -17,6 +17,7 @@
             {# Menu admin #}
             {% if is_granted('ROLE_ADMIN') %}
                 <li><a href="{{ path('app_categorie_index') }}">{{ 'menu.admin_categories'|trans }}</a></li>
+                <li><a href="{{ path('app_evenement_index') }}">{{ 'menu.admin_evenements'|trans }}</a></li>
             {% endif %}
 
             {# Menu super admin #}
